@@ -136,6 +136,7 @@ class OfflineGraderFeasibilityTests(unittest.TestCase):
                 self.assertNotRegex(bash_input(f"cat {script}"), pattern)
         for local in (
             REPO_ROOT / "scripts" / "skill_graph_selector.py",
+            REPO_ROOT / "scripts" / "audit_rate.py",
             REPO_ROOT / "skills" / "salmon-entity-normalizer-skill" / "scripts" / "normalize_entities.py",
         ):
             with self.subTest(local=local.name):

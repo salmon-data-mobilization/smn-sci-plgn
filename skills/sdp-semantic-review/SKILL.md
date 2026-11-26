@@ -126,3 +126,5 @@ packet <- metasalmon::write_semantic_review_packet("path/to/sdp", context_files 
 result <- metasalmon::ingest_semantic_assessments("path/to/sdp")
 result$status
 ```
+
+When the proposed variable is a rate, density or effort-standardized count, use the [denominator evidence audit](references/rate-evidence.md) before accepting its unit or claiming that a density can be calculated. When integrating tables, measure unmatched rows and repeated matches on the specific source views and retain the original record identifiers.
