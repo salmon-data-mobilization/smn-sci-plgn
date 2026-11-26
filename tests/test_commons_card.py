@@ -87,6 +87,7 @@ def build_clone(root: Path) -> str:
     """A git clone in the commons' layout, with one commit; returns its SHA."""
     files = {
         "scripts/okf-check.py": VALIDATOR,
+        "scripts/verification_diff.py": "import sys\nprint(sys.argv[1])\n",
         "scripts/ledger/ledger_table.py": TABLE_WRITER,
         "scripts/ledger/ledger_check.py": CARD_CHECK,
         "schema/concept.schema.json": "{}\n",
@@ -139,6 +140,13 @@ class OfflineAdapterTests(unittest.TestCase):
         response = commons_card.handle(request, pin=self.pin)
         self.assertEqual(list(self.scratch.iterdir()), [], "the adapter left its copies behind")
         return response
+
+    def test_change_check_requires_and_forwards_a_pinned_base(self) -> None:
+        for invalid in (None, "main", "--help"):
+            self.assertEqual(self.call(action="check_changes", base=invalid)["error"]["code"], "invalid_input")
+        result = self.call(action="check_changes", base=self.pin)
+        self.assertTrue(result["ok"], result)
+        self.assertEqual(result["stdout"].strip(), self.pin)
 
     def test_runtime_reports_the_clone_and_the_pin(self) -> None:
         response = self.call(action="runtime")

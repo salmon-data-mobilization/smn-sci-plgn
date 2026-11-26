@@ -20,6 +20,7 @@ the user's own clone, and return what they print:
 | `validate` | `scripts/okf-check.py` | the whole bundle against the commons' closed schema and rules |
 | `ledger_table` | `scripts/ledger/ledger_table.py` | writing a card's `## Citation ledger` section from ledger JSON |
 | `check_card` | `scripts/ledger/ledger_check.py --from-card` | holding every cited source to one resolved table row with a located passage |
+| `check_changes` | `scripts/verification_diff.py BASE` | comparing edited cards with a specific previous commit |
 | `checklist` | `CONTRIBUTING.md` | the commons' rules for a contribution and for what an agent may merge |
 
 The skill decides nothing about a card and ships no commons content. Each call
@@ -113,10 +114,8 @@ There is no implicit mode that runs historical checks against changed rules.
 6. Run `check_card` on every card you wrote or changed. Fix what it reports in
    the ledger or the card and write the section again; never edit the
    generated section by hand.
-7. Run `validate`. Zero errors is the bar.
-8. Report what you established and what you could not. Opening the pull
-   request is the user's call; the checklist says what it needs, and the
-   commons' CI runs its own checks on it.
+7. Run `validate` and `check_changes`. Supply the full Git commit SHA in `base` for the target branch and, for an update, repeat the check against the last pushed commit. The change checker reads the working tree. A card introduced since the chosen base has no earlier version to compare.
+8. Report what you established and what remains uncertain. Follow the current repository instructions and the user's authority for opening and merging contributions.
 
 ## Rules
 

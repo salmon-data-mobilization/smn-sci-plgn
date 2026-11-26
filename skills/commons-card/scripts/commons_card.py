@@ -36,6 +36,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -56,14 +57,15 @@ COMMONS_PIN = "20cd300512cddf378c3769bd21c4f346bed61046"
 VALIDATOR = "scripts/okf-check.py"
 TABLE_WRITER = "scripts/ledger/ledger_table.py"
 CARD_CHECK = "scripts/ledger/ledger_check.py"
+DIFF_CHECK = "scripts/verification_diff.py"
 SCHEMA = "schema/concept.schema.json"
 CHECKLIST = "CONTRIBUTING.md"
 # Everything read from the pinned commit. The ledger directory comes whole,
 # because ledger_check.py imports ledger_table.py from beside it.
-PINNED_PATHS = (VALIDATOR, "scripts/ledger", SCHEMA, CHECKLIST)
-REQUIRED_FILES = (VALIDATOR, TABLE_WRITER, CARD_CHECK, SCHEMA, CHECKLIST)
+PINNED_PATHS = (VALIDATOR, "scripts/ledger", SCHEMA, CHECKLIST, DIFF_CHECK)
+REQUIRED_FILES = (VALIDATOR, TABLE_WRITER, CARD_CHECK, SCHEMA, CHECKLIST, DIFF_CHECK)
 
-ACTIONS = ("runtime", "validate", "ledger_table", "check_card", "checklist", "search", "read")
+ACTIONS = ("runtime", "validate", "ledger_table", "check_card", "check_changes", "checklist", "search", "read")
 GIT_TIMEOUT_SECONDS = 120
 SCRIPT_TIMEOUT_SECONDS = 600
 
@@ -260,6 +262,13 @@ def check_card(request: dict, clone: dict, staged: Path, pin: str, scratch: Path
     return run_pinned(clone, staged, pin, CARD_CHECK, args)
 
 
+def check_changes(request: dict, clone: dict, staged: Path, pin: str, scratch: Path) -> dict:
+    base = request.get("base")
+    if not isinstance(base, str) or not re.fullmatch(r"[0-9a-f]{40}", base):
+        raise RequestError("invalid_input", "base must be the full lowercase SHA of the comparison commit")
+    return run_pinned(clone, staged, pin, DIFF_CHECK, [base])
+
+
 def checklist(request: dict, clone: dict, staged: Path, pin: str, scratch: Path) -> dict:
     return {
         "ok": True,
@@ -274,6 +283,7 @@ HANDLERS = {
     "validate": validate,
     "ledger_table": ledger_table,
     "check_card": check_card,
+    "check_changes": check_changes,
     "checklist": checklist,
 }
 
