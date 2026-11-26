@@ -128,3 +128,5 @@ result$status
 ```
 
 When the proposed variable is a rate, density or effort-standardized count, use the [denominator evidence audit](references/rate-evidence.md) before accepting its unit or claiming that a density can be calculated. When integrating tables, measure unmatched rows and repeated matches on the specific source views and retain the original record identifiers.
+
+After exporting a profile with a measurement whose entire constraint role was withheld, run `python3 scripts/audit_withheld_constraint.py SDP PROFILE.ttl TABLE COLUMN` from the plugin root with RDFLib installed. The check requires the native gap, an empty dictionary constraint and the matching RDF variable. Use a qualifier-specific test when a variable also has supported constraints.
