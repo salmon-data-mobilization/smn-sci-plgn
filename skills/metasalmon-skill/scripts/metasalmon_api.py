@@ -1,13 +1,13 @@
 # /// script
 # requires-python = ">=3.10"
 # dependencies = [
-#     "metasalmonpy @ git+https://github.com/salmon-data-mobilization/metasalmonpy@v0.6.0",
+#     "metasalmonpy @ git+https://github.com/salmon-data-mobilization/metasalmonpy@v0.6.1",
 # ]
 # ///
 """metasalmon-skill adapter: a JSON request on stdin, metasalmonpy's answer on stdout.
 
 Run it with uv, which reads the block above and installs metasalmonpy from its
-v0.6.0 tag into a cached, isolated environment the first time:
+v0.6.1 tag into a cached, isolated environment the first time:
 
     echo '{"action":"runtime"}' | uv run skills/metasalmon-skill/scripts/metasalmon_api.py
 

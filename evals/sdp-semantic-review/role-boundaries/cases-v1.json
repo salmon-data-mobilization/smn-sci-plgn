@@ -1,8 +1,8 @@
 {
   "fixture_kind": "hand-authored synthetic contract controls, not live model captures or scientific approval",
   "package": {
-    "tag": "v0.6.0",
-    "commit": "58aff2363519693345d4efdebe8a2027d948f6ce"
+    "tag": "v0.6.1",
+    "commit": "fcc9a9ee13e72ae1fa73ebd9da6baff6f2710e34"
   },
   "sources": [
     {

@@ -97,7 +97,7 @@ class ReleasedAdapterRequestTests(unittest.TestCase):
         self.assertEqual((response["count"], response["total"]), (1, 1))
         self.assertEqual(response["ontology_release"][0]["version"], "0.0.3")
         self.assertTrue(response["ontology_release"][0]["manifest_verified"])
-        self.assertEqual(response["runtime"]["package_version"], "0.6.0")
+        self.assertEqual(response["runtime"]["package_version"], "0.6.1")
 
     def test_existing_source_name_and_normalized_array_contract_is_preserved(self):
         baseline = self.adapter(TERMS, self.snapshot_request())
@@ -149,7 +149,7 @@ print(json.dumps({"created": True}))
                     self.assertEqual(response["error"]["code"], "raw_output_failed")
                     self.assertIsNone(response["raw_output_path"])
                     self.assertNotIn(directory, response["error"]["message"])
-                    self.assertEqual(response["runtime"]["package_version"], "0.6.0")
+                    self.assertEqual(response["runtime"]["package_version"], "0.6.1")
                     self.assertTrue(response[findings])
 
     def test_successful_save_contains_the_sdk_findings_and_provenance(self):

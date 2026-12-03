@@ -9,11 +9,11 @@
   "docs_urls": [
     "https://salmon-data-mobilization.github.io/metasalmon/",
     "https://salmon-data-mobilization.github.io/metasalmonpy/",
-    "https://github.com/salmon-data-mobilization/metasalmon/releases/tag/v0.6.0",
-    "https://github.com/salmon-data-mobilization/metasalmonpy/releases/tag/v0.6.0"
+    "https://github.com/salmon-data-mobilization/metasalmon/releases/tag/v0.6.1",
+    "https://github.com/salmon-data-mobilization/metasalmonpy/releases/tag/v0.6.1"
   ],
   "access_tier": "mixed",
-  "auth_access_model": "Both packages are public and install from their v0.6.0 tags without credentials. Term search reaches public vocabulary services except BioPortal, which needs BIOPORTAL_APIKEY. The review packet needs no provider credentials, because the harness judges it; the deprecated in-package LLM review and KNB publication need them.",
+  "auth_access_model": "Both packages are public and install from their v0.6.1 tags without credentials. Term search reaches public vocabulary services except BioPortal, which needs BIOPORTAL_APIKEY. The review packet needs no provider credentials, because the harness judges it; the deprecated in-package LLM review and KNB publication need them.",
   "data_domains": [
     "Salmon Data Package creation",
     "semantic term search",
@@ -69,7 +69,7 @@
     },
     "provenance_versioning": {
       "status": "partial",
-      "note": "Both packages are pinned to the v0.6.0 tag and every adapter response reports the package version that produced it, but the plugin does not expose the provenance and publication workflow."
+      "note": "Both packages are pinned to the v0.6.1 tag and every adapter response reports the package version that produced it, but the plugin does not expose the provenance and publication workflow."
     },
     "bulk_access_api_ergonomics": {
       "status": "partial",
@@ -91,8 +91,8 @@
   ],
   "last_verified_date": "2026-10-10",
   "evidence_links": [
-    "https://github.com/salmon-data-mobilization/metasalmon/releases/tag/v0.6.0",
-    "https://github.com/salmon-data-mobilization/metasalmonpy/releases/tag/v0.6.0",
+    "https://github.com/salmon-data-mobilization/metasalmon/releases/tag/v0.6.1",
+    "https://github.com/salmon-data-mobilization/metasalmonpy/releases/tag/v0.6.1",
     "skills/metasalmon-skill/SKILL.md",
     "skills/sdp-semantic-review/SKILL.md",
     "skills/metasalmon-skill/scripts/metasalmon_api.py",

@@ -29,7 +29,7 @@ runpy.run_path(sys.argv[0], run_name="__main__")
 '''
 
 
-@unittest.skipUnless(PYTHON, "set SMN_RECIPE_PYTHON to an isolated metasalmonpy v0.6.0 [eml] interpreter")
+@unittest.skipUnless(PYTHON, "set SMN_RECIPE_PYTHON to an isolated metasalmonpy v0.6.1 [eml] interpreter")
 class LocalPackageRecipeTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -47,7 +47,7 @@ class LocalPackageRecipeTests(unittest.TestCase):
 
     def test_csv_draft_is_created_by_sdk_and_fails_strict_validation(self):
         result = self.recipe("draft", self.work)
-        self.assertEqual(result["sdk_version"], "0.6.0")
+        self.assertEqual(result["sdk_version"], "0.6.1")
         self.assertTrue(result["strict_draft_refused"])
         self.assertIn("term_iri", result["strict_draft_message"])
         self.assertEqual((self.work / "original.csv").read_bytes(), FIXTURE.read_bytes())

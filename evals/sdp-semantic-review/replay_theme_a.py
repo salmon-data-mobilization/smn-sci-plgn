@@ -1,7 +1,7 @@
 # /// script
 # requires-python = ">=3.10"
 # dependencies = [
-#   "metasalmonpy @ git+https://github.com/salmon-data-mobilization/metasalmonpy@v0.6.0",
+#   "metasalmonpy @ git+https://github.com/salmon-data-mobilization/metasalmonpy@v0.6.1",
 # ]
 # ///
 """Replay harness answers through metasalmonpy and score them on the Theme A oracles.

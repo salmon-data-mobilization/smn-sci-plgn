@@ -120,7 +120,7 @@ metasalmon has the same two package calls, and `write_assessments` works on a
 packet either package wrote, because it reads only the packet file:
 
 ```r
-remotes::install_github("salmon-data-mobilization/metasalmon@v0.6.0")
+remotes::install_github("salmon-data-mobilization/metasalmon@v0.6.1")
 packet <- metasalmon::write_semantic_review_packet("path/to/sdp", context_files = "methods-note.md")
 # judge it and write the answers with write_assessments, as above, then:
 result <- metasalmon::ingest_semantic_assessments("path/to/sdp")
