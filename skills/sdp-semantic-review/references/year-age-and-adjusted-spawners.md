@@ -49,7 +49,7 @@ remain separate from the harness judgement and strict package conformance.
 
 `evals/sdp-semantic-review/replay_role_boundaries.py` consumes hand-authored
 synthetic cases from `role-boundaries/cases-v1.json`, using the actual pinned
-metasalmonpy `v0.6.0` API, plugin answer writer and existing Theme A oracle.
+metasalmonpy `v0.6.1` API, plugin answer writer and existing Theme A oracle.
 It checks packet fingerprints, recorded candidate provenance, correct outcomes
 and deliberately wrong answers, with vocabulary search disabled. It applies no
 metadata, submits no requests and invokes no provider. The fixture names and

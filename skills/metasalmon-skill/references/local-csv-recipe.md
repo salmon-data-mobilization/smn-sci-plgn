@@ -1,6 +1,6 @@
 # Local CSV to reviewed SDP and EML
 
-This recipe runs released **metasalmonpy v0.6.0**, not another package engine.
+This recipe runs released **metasalmonpy v0.6.1**, not another package engine.
 It uses an invented two-row CSV and an explicitly fictional vocabulary. It
 never accepts arbitrary research CSVs, searches a remote vocabulary, calls a
 provider, uploads data or publishes. The non-unit `example.org` IRIs and source
@@ -8,7 +8,7 @@ URLs are illustrative fixture identifiers, not registered terms or retrieved
 evidence. Do not reuse these semantic choices for real research.
 
 The Python implementation was checked against release commit
-`58aff2363519693345d4efdebe8a2027d948f6ce`. Use the released `[eml]` extra for
+`fcc9a9ee13e72ae1fa73ebd9da6baff6f2710e34`. Use the released `[eml]` extra for
 PyYAML and lxml. The example's inline dependency pins the same release. With a
 prepared uv cache, these commands can run offline; dependency installation is
 a separate environment setup step, not a data or provider operation.
@@ -21,7 +21,7 @@ From the plugin checkout, choose a new output directory:
 uv run --offline skills/metasalmon-skill/examples/local_csv_recipe.py draft /path/to/new-fictional-exercise
 ```
 
-Or use `python` from an existing isolated metasalmonpy v0.6.0 `[eml]`
+Or use `python` from an existing isolated metasalmonpy v0.6.1 `[eml]`
 environment. The bundled [CSV](../examples/fictional-counts.csv) is copied to
 `original.csv` and read with pandas. `create_sdp()` receives a named `counts`
 data frame with `seed_semantics=False`, `llm_assess=False` and
@@ -109,7 +109,7 @@ archive, upload or publishing function is called.
 
 ## R route and validation evidence
 
-metasalmon v0.6.0 exposes the corresponding `create_sdp()`, `set_sdp_dataset()`,
+metasalmon v0.6.1 exposes the corresponding `create_sdp()`, `set_sdp_dataset()`,
 `set_sdp_table()`, `set_sdp_column()`, `write_sdp_semantic_closure()`,
 `read_salmon_datapackage()`, `write_salmon_datapackage()` and
 `write_eml_from_sdp()` functions. This executable recipe is Python; it does not
@@ -121,7 +121,7 @@ arguments blindly between languages. Review package `PARITY.md` for other
 differences.
 
 Regression seam: `tests/test_local_package_recipe.py`. Set
-`SMN_RECIPE_PYTHON` to a real v0.6.0 `[eml]` interpreter, and optionally
+`SMN_RECIPE_PYTHON` to a real v0.6.1 `[eml]` interpreter, and optionally
 `SMN_RECIPE_SDP_VALIDATOR` to a separately checked-out
 `smn-data-pkg/scripts/validate_package.py`. Its environment needs `jsonschema`;
 set `SMN_RECIPE_SDP_PYTHON` if that independent tool uses a separate interpreter.
@@ -132,9 +132,9 @@ parse the exported file directly against the selected local XSD. Missing SDK or
 independent-validator setup is reported as a skip, not a validation pass.
 
 Primary implementation contracts: released
-[Python package I/O](https://github.com/salmon-data-mobilization/metasalmonpy/blob/v0.6.0/package_io.py),
-[semantic closure](https://github.com/salmon-data-mobilization/metasalmonpy/blob/v0.6.0/semantic_closure.py),
-[EML export](https://github.com/salmon-data-mobilization/metasalmonpy/blob/v0.6.0/eml.py),
-[provider deprecation](https://github.com/salmon-data-mobilization/metasalmonpy/blob/v0.6.0/semantic_review_deprecation.py),
+[Python package I/O](https://github.com/salmon-data-mobilization/metasalmonpy/blob/v0.6.1/package_io.py),
+[semantic closure](https://github.com/salmon-data-mobilization/metasalmonpy/blob/v0.6.1/semantic_closure.py),
+[EML export](https://github.com/salmon-data-mobilization/metasalmonpy/blob/v0.6.1/eml.py),
+[provider deprecation](https://github.com/salmon-data-mobilization/metasalmonpy/blob/v0.6.1/semantic_review_deprecation.py),
 and the independently maintained
 [SDP validator](https://github.com/salmon-data-mobilization/smn-data-pkg/blob/6806319c6e88d14064688be7f981e8735269c558/scripts/validate_package.py).

@@ -1,5 +1,9 @@
 # Knowledge Base Log
 
+## [2026-12-02] compatibility | package pins
+
+- Moved the metasalmon and metasalmonpy skill pins to v0.6.1. The package pair now accepts the SSSOM `semapv:AgentBasedMatching` justification without changing a mapping's review status.
+
 ## [2026-10-29] source-transport | attributable-reads-and-typed-failures
 
 - Routed all eight network adapters through shared transport with explicit HTTPS source origins and checked redirect destinations.

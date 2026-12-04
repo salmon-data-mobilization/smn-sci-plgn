@@ -2,7 +2,7 @@
 
 ## Actions
 
-All seven run metasalmonpy `v0.6.0` through `scripts/metasalmon_api.py`:
+All seven run metasalmonpy `v0.6.1` through `scripts/metasalmon_api.py`:
 
 - `runtime`
 - `catalog`

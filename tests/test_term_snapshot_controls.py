@@ -1,4 +1,4 @@
-"""The JSON adapter against actual metasalmonpy v0.6.0, with network refused.
+"""The JSON adapter against actual metasalmonpy v0.6.1, with network refused.
 
 Set SMN_PLUGIN_PINNED_PYTHON to an existing pinned-release interpreter to run
 without acquiring dependencies. The existing live-adapter CI profile instead
@@ -18,8 +18,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ADAPTER = ROOT / "skills/salmon-terms/scripts/salmon_terms.py"
 FIXTURES = ROOT / "tests/fixtures/ontology-releases"
-REQUIREMENT = "metasalmonpy @ git+https://github.com/salmon-data-mobilization/metasalmonpy@v0.6.0"
-COMMIT = "58aff2363519693345d4efdebe8a2027d948f6ce"
+REQUIREMENT = "metasalmonpy @ git+https://github.com/salmon-data-mobilization/metasalmonpy@v0.6.1"
+COMMIT = "fcc9a9ee13e72ae1fa73ebd9da6baff6f2710e34"
 ENABLED = bool(os.environ.get("SMN_PLUGIN_PINNED_PYTHON")) or os.environ.get("SMN_PLUGIN_LIVE_ADAPTERS") == "1"
 NO_NETWORK = """
 import socket, urllib.request, requests
@@ -47,8 +47,8 @@ import importlib.metadata as metadata, json, metasalmonpy
 print(json.dumps({"version": metasalmonpy.__version__,
     "origin": json.loads(metadata.distribution("metasalmonpy").read_text("direct_url.json"))}))
 """, timeout=900)
-        if provenance["version"] != "0.6.0" or provenance["origin"].get("vcs_info", {}).get("commit_id") != COMMIT:
-            raise AssertionError("snapshot controls require the actual pinned v0.6.0 Git release")
+        if provenance["version"] != "0.6.1" or provenance["origin"].get("vcs_info", {}).get("commit_id") != COMMIT:
+            raise AssertionError("snapshot controls require the actual pinned v0.6.1 Git release")
 
     @classmethod
     def run_python(cls, code, *args, payload=None, env=None, timeout=60):

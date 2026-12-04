@@ -2,7 +2,7 @@
 
 - Platform card: [registry/platforms/metasalmon.json](../../registry/platforms/metasalmon.json)
 - Related skills: [metasalmon-skill](../../skills/metasalmon-skill/SKILL.md), [salmon-terms](../../skills/salmon-terms/SKILL.md), [sdp-semantic-review](../../skills/sdp-semantic-review/SKILL.md)
-- Pinned release: `v0.6.0` of [metasalmon](https://github.com/salmon-data-mobilization/metasalmon/releases/tag/v0.6.0) (R) and [metasalmonpy](https://github.com/salmon-data-mobilization/metasalmonpy/releases/tag/v0.6.0) (Python), moved 2026-10-10 for the review-packet contract
+- Pinned release: `v0.6.1` of [metasalmon](https://github.com/salmon-data-mobilization/metasalmon/releases/tag/v0.6.1) (R) and [metasalmonpy](https://github.com/salmon-data-mobilization/metasalmonpy/releases/tag/v0.6.1) (Python)
 
 ## Current role
 

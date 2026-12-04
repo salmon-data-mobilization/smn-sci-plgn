@@ -76,7 +76,7 @@ class ReviewActionTests(unittest.TestCase):
         shutil.copy(PACKET, self.packet_path)
         self.packet = json.loads(self.packet_path.read_text(encoding="utf-8"))
         self.package = SimpleNamespace(
-            __version__="0.6.0",
+            __version__="0.6.1",
             SemanticReviewError=SemanticReviewError,
             write_semantic_review_packet=Mock(
                 return_value={

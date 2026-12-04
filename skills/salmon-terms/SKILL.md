@@ -1,6 +1,6 @@
 ---
 name: salmon-terms
-description: Find existing ontology terms and IRIs for salmon concepts with metasalmonpy's role-aware find_terms() at the pinned v0.6.0 release, across the shared smn ontology, the DFO gcdfo profile, and the external vocabularies the package searches (OLS, NVS, QUDT, GBIF, WoRMS, ZOOMA, BioPortal). Use for terms, definitions or role sources, including exact local smn/gcdfo release snapshots with unchanged version, hash and manifest provenance.
+description: Find existing ontology terms and IRIs for salmon concepts with metasalmonpy's role-aware find_terms() at the pinned v0.6.1 release, across the shared smn ontology, the DFO gcdfo profile, and the external vocabularies the package searches (OLS, NVS, QUDT, GBIF, WoRMS, ZOOMA, BioPortal). Use for terms, definitions or role sources, including exact local smn/gcdfo release snapshots with unchanged version, hash and manifest provenance.
 ---
 
 # Salmon Terms
@@ -13,7 +13,7 @@ ontology files, rank, filter, or re-score anything itself.
 
 The adapter needs [uv](https://docs.astral.sh/uv/). Its
 script declares one dependency inline,
-`metasalmonpy @ git+https://github.com/salmon-data-mobilization/metasalmonpy@v0.6.0`,
+`metasalmonpy @ git+https://github.com/salmon-data-mobilization/metasalmonpy@v0.6.1`,
 and uv installs it into a cached, isolated environment on first use.
 uv keeps that environment in its user cache. Where the cache directory isn't
 writable, as in some sandboxed runs, set `UV_CACHE_DIR` to a writable
@@ -65,8 +65,8 @@ Supported source names are `smn`, `gcdfo`, `ols`, `nvs`, `zooma`, `bioportal`,
 `qudt`, `gbif` and `worms`. A name or an array of names is accepted; the
 package trims, lower-cases and de-duplicates them, dropping null/empty entries.
 An unsupported name makes the request fail as `unsupported_source` before any
-lookup, including in a mixed supported/unsupported list. This guard covers a
-v0.6.0 package defect; it does not add a PSC CV source or change the defaults.
+lookup, including in a mixed supported/unsupported list. This is stricter
+than the v0.6.1 SDK, which reports unsupported names and keeps supported hits.
 
 ## Latest searches and release snapshots
 
@@ -120,12 +120,12 @@ per-source diagnostics remain the package's own output.
 
 ## R alternative
 
-metasalmon v0.6.0 has the same two functions and the same `release` and
+metasalmon v0.6.1 has the same two functions and the same `release` and
 `snapshot_dir` controls. Both packages use role defaults when `sources` is
 omitted. An explicit source list is useful when matching an existing pipeline:
 
 ```bash
-Rscript -e 'install.packages("remotes"); remotes::install_github("salmon-data-mobilization/metasalmon@v0.6.0")'
+Rscript -e 'install.packages("remotes"); remotes::install_github("salmon-data-mobilization/metasalmon@v0.6.1")'
 Rscript -e 'library(metasalmon); r <- find_terms("escapement", role = "variable", sources = sources_for_role("variable")); print(head(r))'
 ```
 

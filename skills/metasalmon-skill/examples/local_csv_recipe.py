@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["metasalmonpy[eml] @ git+https://github.com/salmon-data-mobilization/metasalmonpy@v0.6.0"]
+# dependencies = ["metasalmonpy[eml] @ git+https://github.com/salmon-data-mobilization/metasalmonpy@v0.6.1"]
 # ///
 """Fictional local SDK recipe. No arbitrary research inputs or publication."""
 from __future__ import annotations
@@ -84,8 +84,8 @@ def main():
     parser.add_argument("--confirm-fictional-semantics", action="store_true", help="Human affirmation of the bundled fictional fixture only; not real research or publication approval")
     args = parser.parse_args()
     try:
-        if ms.__version__ != "0.6.0":
-            raise ValueError("This recipe is pinned to released metasalmonpy v0.6.0")
+        if ms.__version__ != "0.6.1":
+            raise ValueError("This recipe is pinned to released metasalmonpy v0.6.1")
         sdp_schema.set_sdp_schema_source("vendored")
         if args.stage == "review" and not args.confirm_fictional_semantics:
             raise ValueError("human_confirmation_required: inspect the fictional metadata, qualifiers and evidence, then explicitly affirm this fixture with --confirm-fictional-semantics")
