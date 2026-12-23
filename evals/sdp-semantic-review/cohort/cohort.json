@@ -1,7 +1,12 @@
 {
-  "about": "Blind runs of the sdp-semantic-review skill on the six Theme A packets in theme-a/v1. Each run read the skill's documents and its six packets only, never the oracles, a fixture's recorded answer or another run, and wrote its answers with the metasalmon-skill adapter's write_assessments action, which calls no package function. `replay_theme_a.py cohort` ingests every answer through the pinned package and scores it on the oracles. Brett promotes a run by setting its promoted_by.",
+  "about": "Blind runs of the sdp-semantic-review skill on the six Theme A packets, as theme-a/v1 held them on the recorded date. Those packets are kept in packets/. Each run read the skill's documents and its six packets only, never the oracles, a fixture's recorded answer or another run, and wrote its answers with the metasalmon-skill adapter's write_assessments action, which calls no package function. `replay_theme_a.py cohort` ingests every answer through the pinned package, against the packet it judged, and scores it on the oracles. Brett promotes a run by setting its promoted_by.",
   "recorded": "2026-10-10",
   "harness": "claude-code",
+  "packets": {
+    "sdp_profile": "sdp-0.3.2",
+    "source": "metasalmonpy v0.6.0, tests/data/semantic_review/v1, copied byte for byte",
+    "note": "These runs judged sdp-0.3.2 packets. No run has judged the packets that theme-a/v1 holds now."
+  },
   "guide": {
     "skills/sdp-semantic-review/SKILL.md": "sha256:ae75779065e1f27a228b7f37657326845fa16ad6ec42c46c44c9006e095fdf37",
     "skills/sdp-semantic-review/references/judging.md": "sha256:ee3690caf042fcc7419856c414aaef3603e8dd85df1f7277ec3d567385b44013",

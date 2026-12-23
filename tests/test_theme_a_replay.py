@@ -181,7 +181,7 @@ class CohortTests(unittest.TestCase):
         return cohort
 
     def score(self, cohort: Path) -> dict:
-        def stub(fixture_case, answer, sidecar=None):
+        def stub(fixture_case, answer, sidecar=None, packet=None):
             return {"status": "complete", "findings": [], "events": recorded(fixture_case)}
 
         with patch.object(REPLAY, "replay", side_effect=stub):
@@ -221,6 +221,30 @@ class CohortTests(unittest.TestCase):
                 with self.subTest(answer=str(answer.relative_to(ROOT))):
                     self.assertTrue(answer.is_file())
                     self.assertTrue(Path(f"{answer}.packet-id").is_file())
+
+    def test_the_recorded_cohort_keeps_the_packets_it_judged(self):
+        record = json.loads((REPLAY.COHORT / "cohort.json").read_text(encoding="utf-8"))
+        for run in record["runs"]:
+            for fixture in REPLAY.FIXTURE_CASE.values():
+                with self.subTest(run=run["run_id"], fixture=fixture):
+                    packet = json.loads(REPLAY.judged_packet(REPLAY.COHORT, fixture).read_text(encoding="utf-8"))
+                    answer = REPLAY.COHORT / run["run_id"] / fixture / "semantic-assessments-pass-1.csv"
+                    self.assertEqual(Path(f"{answer}.packet-id").read_text(encoding="utf-8").strip(), packet["packet_id"])
+                    self.assertEqual(packet["pins"]["sdp_profile"]["version"], record["packets"]["sdp_profile"])
+
+    def test_a_cohort_on_older_packets_is_reported_as_such(self):
+        cohort = self.write_cohort({"run-a": list(REPLAY.FIXTURE_CASE.values())})
+        current = self.score(cohort)
+        self.assertEqual(current["packets_changed_since_recorded"], [])
+        packet = json.loads((REPLAY.FIXTURES / "ta_gap" / "packet-1.json").read_text(encoding="utf-8"))
+        packet["packet_id"] = "0" * 64
+        packet["pins"]["sdp_profile"]["version"] = "sdp-0.0.0"
+        kept = cohort / "packets" / "ta_gap" / "packet-1.json"
+        kept.parent.mkdir(parents=True)
+        kept.write_text(json.dumps(packet), encoding="utf-8")
+        older = self.score(cohort)
+        self.assertEqual(older["packets_changed_since_recorded"], ["ta_gap"])
+        self.assertIn("sdp-0.0.0", older["judged_sdp_profiles"])
 
     def test_an_empty_cohort_is_refused(self):
         cohort = self.write_cohort({})

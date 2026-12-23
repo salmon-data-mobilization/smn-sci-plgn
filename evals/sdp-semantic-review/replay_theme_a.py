@@ -1,7 +1,7 @@
 # /// script
 # requires-python = ">=3.10"
 # dependencies = [
-#   "metasalmonpy @ git+https://github.com/salmon-data-mobilization/metasalmonpy@v0.6.1",
+#   "metasalmonpy @ git+https://github.com/salmon-data-mobilization/metasalmonpy@v0.6.3",
 # ]
 # ///
 """Replay harness answers through metasalmonpy and score them on the Theme A oracles.
@@ -29,7 +29,10 @@ match the manifest; every conformance case's recorded answer reproduces the
 events the package recorded for it (``expected/events.json``); the six Theme A
 answers and the three adversarial variants pass their oracles; and a wrong
 answer fails one. ``cohort`` scores recorded skill runs (``cohort/cohort.json``)
-and fails when any blocking case fails.
+and fails when any blocking case fails. An answer counts only for the packet it
+judged, so a cohort recorded on older packets keeps them in ``cohort/packets/``
+and is ingested against those. The report names their SDP profile and the
+packets that have changed since.
 
 Usage, from the repository root:
 
@@ -237,11 +240,13 @@ def events_from_outputs(assessments, before, after, gaps, requests) -> list[dict
     return events
 
 
-def replay(fixture_case: str, answer: Path, sidecar: Path | None = None) -> dict:
+def replay(fixture_case: str, answer: Path, sidecar: Path | None = None, packet: Path | None = None) -> dict:
     """Ingest one answer file against a conformance case and return its events.
 
     ``answer`` answers the case's pass-1 packet; ``sidecar`` names that packet
-    and defaults to the file beside the answer.
+    and defaults to the file beside the answer. ``packet`` is the packet the
+    answer judged, when that is not the one the pinned release writes; the
+    package refuses it unless the sidecar names it.
     """
     import metasalmonpy as ms
     import pandas as pd
@@ -263,6 +268,8 @@ def replay(fixture_case: str, answer: Path, sidecar: Path | None = None) -> dict
                 f"{fixture_case}: the pinned release wrote packet {built['packet_id']}, "
                 f"not the vendored {vendored['packet_id']}; the fixtures and the pin disagree"
             )
+        if packet is not None:
+            shutil.copy(packet, review / "semantic-review-packet.json")
         shutil.copy(answer, review / "semantic-assessments-pass-1.csv")
         shutil.copy(sidecar or Path(f"{answer}.packet-id"), review / "semantic-assessments-pass-1.csv.packet-id")
         with warnings.catch_warnings():
@@ -386,11 +393,33 @@ def guide_changes(guide: dict) -> list[str]:
     return changed
 
 
+def judged_packet(cohort_dir: Path, fixture_case: str) -> Path:
+    """The packet a cohort's answers judged: its own copy, or the vendored one."""
+    kept = cohort_dir / "packets" / fixture_case / "packet-1.json"
+    return kept if kept.exists() else FIXTURES / fixture_case / "packet-1.json"
+
+
+def packet_changes(cohort_dir: Path) -> dict:
+    """The SDP profiles a cohort judged, and the packets that differ from today's.
+
+    Informational, like ``guide_changes()``: a pass on a changed packet says
+    nothing about a run on the packet the pinned release writes now.
+    """
+    profiles, changed = set(), []
+    for fixture_case in FIXTURE_CASE.values():
+        judged = json.loads(judged_packet(cohort_dir, fixture_case).read_text(encoding="utf-8"))
+        current = json.loads((FIXTURES / fixture_case / "packet-1.json").read_text(encoding="utf-8"))
+        profiles.add(judged["pins"]["sdp_profile"]["version"])
+        if judged["packet_id"] != current["packet_id"]:
+            changed.append(fixture_case)
+    return {"judged_sdp_profiles": sorted(profiles), "packets_changed_since_recorded": sorted(changed)}
+
+
 def run_cohort(cohort_dir: Path = COHORT) -> dict:
     """Score every recorded run in cohort.json; any blocking failure fails."""
     cohort = json.loads((cohort_dir / "cohort.json").read_text(encoding="utf-8"))
     cases = load_cases()
-    report = {"guide_changed_since_recorded": guide_changes(cohort.get("guide", {})), "runs": []}
+    report = {"guide_changed_since_recorded": guide_changes(cohort.get("guide", {})), **packet_changes(cohort_dir), "runs": []}
     failed = []
     for run in cohort["runs"]:
         observed = {}
@@ -398,7 +427,8 @@ def run_cohort(cohort_dir: Path = COHORT) -> dict:
             fixture_case = FIXTURE_CASE[case["case_id"]]
             answer = cohort_dir / run["run_id"] / fixture_case / "semantic-assessments-pass-1.csv"
             if answer.exists():
-                observed[case["case_id"]] = replay(fixture_case, answer)["events"]
+                packet = judged_packet(cohort_dir, fixture_case)
+                observed[case["case_id"]] = replay(fixture_case, answer, packet=packet)["events"]
         result = evaluate(cases, observed)
         report["runs"].append({"run_id": run["run_id"], "status": result["status"],
                                "promoted_by": run.get("promoted_by"), "failures": result["failures"]})

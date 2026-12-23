@@ -24,7 +24,7 @@ The design follows the same high-level pattern as the Life Science Research plug
 
 ## Status
 
-Current plugin version: `0.2.0`.
+Current plugin version: `0.2.1`.
 
 What is real now:
 - Codex and Claude Code plugin manifests, checked for agreement
@@ -65,18 +65,21 @@ Requirements:
 - Python 3.10+
 - the public HTTP source wrappers and local Commons/PSC readers use the Python standard library only
 - graph discovery requires Python>=3.13 and the exact library/dependency contract in [graph-discovery](skills/graph-discovery/SKILL.md)
-- [uv](https://docs.astral.sh/uv/) for `salmon-terms`, `metasalmon-skill` and `sdp-semantic-review` (which runs the `metasalmon-skill` adapter), whose scripts declare `metasalmonpy` `v0.6.1` inline, so uv installs it on first use
-- optional: R with `metasalmon` `v0.6.1` for the documented R route
+- [uv](https://docs.astral.sh/uv/) for `salmon-terms`, `metasalmon-skill` and `sdp-semantic-review` (which runs the `metasalmon-skill` adapter), whose scripts declare `metasalmonpy` `v0.6.3` inline, so uv installs it on first use
+- optional: R with `metasalmon` `v0.6.3` for the documented R route
 - for `commons-card` contribution checks: git, uv, and an authorized clone of the private salmon knowledge commons; its script declares PyYAML and jsonschema inline for those upstream checks. Research reads a separately admitted local compiled distribution without those dependencies; see [the research contract](skills/commons-card/references/research.md).
 
-The released `v0.6.1` package pair accepts `semapv:AgentBasedMatching` as an
+The released `v0.6.3` package pair accepts `semapv:AgentBasedMatching` as an
 SSSOM mapping justification. Validation is not review or acceptance of the
-mapping; preserve its justification, evidence and review status.
+mapping; preserve its justification, evidence and review status. The pair
+accepts a `predicate_modifier` that is empty or exactly `Not` and refuses any
+other value. A `Not` row records a reviewed non-match and is never a positive
+mapping.
 
 Install through a current Codex CLI with `plugin` subcommands:
 
 ```bash
-codex plugin marketplace add Br-Johnson/smn-sci-plgn --ref v0.2.0 --json
+codex plugin marketplace add Br-Johnson/smn-sci-plgn --ref v0.2.1 --json
 codex plugin add salmon-science-research@smn-sci-plgn --json
 codex plugin marketplace list --json
 codex plugin list --json
@@ -229,7 +232,7 @@ Seed normalization layer for:
 
 ### `salmon-terms`
 
-Ontology term search through metasalmonpy `v0.6.1`. The skill has no search
+Ontology term search through metasalmonpy `v0.6.3`. The skill has no search
 logic of its own; the package searches the shared `smn` ontology, the DFO
 `gcdfo` profile, and external vocabularies, and ranks the results.
 
@@ -241,7 +244,7 @@ Current coverage:
 
 ### `metasalmon-skill`
 
-Thin adapter to metasalmonpy `v0.6.1`, the Python mirror of the `metasalmon` R
+Thin adapter to metasalmonpy `v0.6.3`, the Python mirror of the `metasalmon` R
 package. The R route is documented in the skill as the alternative.
 
 Current coverage:
@@ -271,8 +274,10 @@ Evaluation:
   vendored with their conformance fixtures; `controls` checks the instrument
   and `cohort` scores recorded skill runs
 - `evals/sdp-semantic-review/cohort/` holds three blind runs of the skill on
-  the six Theme A packets, recorded 2026-10-10 against the guide at recording time; all
-  three pass every case, and none is promoted yet
+  the six Theme A packets, recorded 2026-10-10 against the guide at recording time and
+  the `sdp-0.3.2` packets kept in `cohort/packets/`. All three pass every case on
+  those packets, and none is promoted yet. No run has judged the `sdp-0.3.3`
+  packets that the pinned release writes
 
 ### `commons-card`
 
@@ -432,13 +437,13 @@ Role:
 - something this plugin integrates with rather than replaces
 
 How it factors in:
-- the plugin pins both packages at `v0.6.1`
+- the plugin pins both packages at `v0.6.3`
 - `salmon-terms` and `metasalmon-skill` are thin adapters to metasalmonpy, and `sdp-semantic-review` judges the review packets the packages write
 - data-package authoring, validation, semantic QA, and publication helpers stay in the packages
 
 Repos:
-- [salmon-data-mobilization/metasalmon](https://github.com/salmon-data-mobilization/metasalmon) ([v0.6.1](https://github.com/salmon-data-mobilization/metasalmon/releases/tag/v0.6.1))
-- [salmon-data-mobilization/metasalmonpy](https://github.com/salmon-data-mobilization/metasalmonpy) ([v0.6.1](https://github.com/salmon-data-mobilization/metasalmonpy/releases/tag/v0.6.1))
+- [salmon-data-mobilization/metasalmon](https://github.com/salmon-data-mobilization/metasalmon) ([v0.6.3](https://github.com/salmon-data-mobilization/metasalmon/releases/tag/v0.6.3))
+- [salmon-data-mobilization/metasalmonpy](https://github.com/salmon-data-mobilization/metasalmonpy) ([v0.6.3](https://github.com/salmon-data-mobilization/metasalmonpy/releases/tag/v0.6.3))
 
 ### `salmon-data-mobilization/salmon-knowledge-commons`
 

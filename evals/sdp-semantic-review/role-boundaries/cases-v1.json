@@ -1,8 +1,8 @@
 {
   "fixture_kind": "hand-authored synthetic contract controls, not live model captures or scientific approval",
   "package": {
-    "tag": "v0.6.1",
-    "commit": "fcc9a9ee13e72ae1fa73ebd9da6baff6f2710e34"
+    "tag": "v0.6.3",
+    "commit": "735c1d40d4e6ddc0cc1eb8a060665ba5f5ced113"
   },
   "sources": [
     {
@@ -88,7 +88,7 @@
           }
         ]
       },
-      "packet_id": "ee5c346d09b637f851764f6d4fd6f94ca09e2e55cba963ac6cd4c91d1b68aa9c"
+      "packet_id": "970b161e12387d174684b12f7600b6379050412e3334a913e4ccbcc72a037fa6"
     },
     {
       "case_id": "coordinate_is_not_basis",
@@ -166,7 +166,7 @@
           }
         ]
       },
-      "packet_id": "d49ceae1b7dbbb9a4f8b25c88e118e5119be6663b6d2cac41272efe8b7375aea"
+      "packet_id": "03f8079c4bd7fbf67201274209734b8ab91bf645e858949596f1274996fb0a65"
     },
     {
       "case_id": "age_requires_notation_basis_component",
@@ -261,7 +261,7 @@
           }
         ]
       },
-      "packet_id": "a94ec5dd6a19f5fdacf1bec78068d411737e6653d96a71453ed8aa0eb94af44f"
+      "packet_id": "8a9cd511aacb525288cb8dbad6786ec43aac6de51b670fe8be7d5b6c66cac561"
     },
     {
       "case_id": "age_value_is_not_basis_or_component",
@@ -364,7 +364,7 @@
           }
         ]
       },
-      "packet_id": "37d45bb08b60ed175135f8b06fbc01b260390f6741cafa795f403f18a239bd5b"
+      "packet_id": "3d675f32b06594b99e23261e17919b52384a342c350efe44147bd94ad4e3122f"
     },
     {
       "case_id": "efs_preserves_adjusted_variable",
@@ -444,7 +444,7 @@
           }
         ]
       },
-      "packet_id": "78fdefa68e8b0d33d2e7e54c62b0527dfc26d99d1556dabe1d15cad4e591f172"
+      "packet_id": "1f183b8af412225e2458dff599ed318948254ad810b740a41468ea30d1d35d40"
     },
     {
       "case_id": "unknown_procedure_stays_unknown",
@@ -500,7 +500,7 @@
           }
         ]
       },
-      "packet_id": "5d1ff313a48a135f86c76b07968e31e235b8230a08df0e61e9b15e9fec3d5d37"
+      "packet_id": "b7a70c0b8d53b9fd95ed02e77d01e3175e3258e13ebc67c5c27685358460bca6"
     },
     {
       "case_id": "result_class_is_not_variable",
@@ -556,7 +556,7 @@
           }
         ]
       },
-      "packet_id": "d78cb84bee4615eaad1397302e9be3d5e314a7a5e220f55064c551c507e6499d"
+      "packet_id": "46ab5c007d1fd3eacce8441c8d77d09c045a45c22f21c1ff803d383ff89e1218"
     },
     {
       "case_id": "sample_female_value_needs_application_review",
@@ -614,7 +614,7 @@
           }
         ]
       },
-      "packet_id": "b2310a0d9bb0c8176e538429862c673cdf33e12baf72790f8f97dc82bcc6c572"
+      "packet_id": "c7f3e7fab2182a03ac8003d7f728efbb3d01c9a87cbef2eab6fe97c560a2ce1c"
     },
     {
       "case_id": "proposal_not_released_shortlist",
@@ -670,7 +670,7 @@
           }
         ]
       },
-      "packet_id": "c2d8c6e126440aff41edd35ab84912898ad94a4a071816578433c2ff495ae047"
+      "packet_id": "ab9d59a251f4fade72ea085eeb07e746a97bc121b882f8d472a8f63ee3260478"
     },
     {
       "case_id": "close_mapping_is_not_equivalence",
@@ -730,7 +730,7 @@
           }
         ]
       },
-      "packet_id": "a3f6b9bfcfd353b2269550b3bcb13a0e178c69592028e1154fa8814b8270363c"
+      "packet_id": "e5548a256394a8ee1cbc8bba67adabd1e338d7ca263ff29a0b33b0e1909c77ec"
     }
   ]
 }

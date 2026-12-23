@@ -1,13 +1,13 @@
 # /// script
 # requires-python = ">=3.10"
 # dependencies = [
-#     "metasalmonpy @ git+https://github.com/salmon-data-mobilization/metasalmonpy@v0.6.1",
+#     "metasalmonpy @ git+https://github.com/salmon-data-mobilization/metasalmonpy@v0.6.3",
 # ]
 # ///
 """salmon-terms adapter: a JSON request on stdin, metasalmonpy's answer on stdout.
 
 Run it with uv, which reads the block above and installs metasalmonpy from its
-v0.6.1 tag into a cached, isolated environment the first time:
+v0.6.3 tag into a cached, isolated environment the first time:
 
     echo '{"action":"find_terms","query":"escapement","role":"variable"}' \
       | uv run skills/salmon-terms/scripts/salmon_terms.py
@@ -52,7 +52,7 @@ REQUEST_FIELDS = {
     "sources_for_role": COMMON_FIELDS | {"role"},
     "runtime": COMMON_FIELDS,
 }
-# The adapter rejects unsupported names before lookup. The v0.6.1 SDK
+# The adapter rejects unsupported names before lookup. The v0.6.3 SDK
 # reports them in diagnostics and can still search supported names.
 SUPPORTED_SOURCES = ("smn", "gcdfo", "ols", "nvs", "zooma", "bioportal", "qudt", "gbif", "worms")
 

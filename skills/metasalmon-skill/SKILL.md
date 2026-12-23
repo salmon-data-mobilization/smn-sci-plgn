@@ -1,6 +1,6 @@
 ---
 name: metasalmon-skill
-description: Validate Salmon Data Packages and fetch the salmon ontologies through released metasalmonpy v0.6.1, the Python mirror of metasalmon. Includes a local fictional CSV-to-reviewed-SDP and EML recipe using SDK functions directly, with R as the documented alternative. Use to check or author a package, confirm its runtime, or cache an ontology. For term search use salmon-terms; to judge semantic review packets use sdp-semantic-review.
+description: Validate Salmon Data Packages and fetch the salmon ontologies through released metasalmonpy v0.6.3, the Python mirror of metasalmon. Includes a local fictional CSV-to-reviewed-SDP and EML recipe using SDK functions directly, with R as the documented alternative. Use to check or author a package, confirm its runtime, or cache an ontology. For term search use salmon-terms; to judge semantic review packets use sdp-semantic-review.
 ---
 
 # metasalmon
@@ -8,14 +8,14 @@ description: Validate Salmon Data Packages and fetch the salmon ontologies throu
 Salmon Data Package logic lives in two packages that mirror each other:
 [metasalmon](https://github.com/salmon-data-mobilization/metasalmon) in R and
 [metasalmonpy](https://github.com/salmon-data-mobilization/metasalmonpy) in
-Python, both at `v0.6.1`. This skill runs metasalmonpy and returns what it
+Python, both at `v0.6.3`. This skill runs metasalmonpy and returns what it
 returns. Do not re-implement package logic in chat or in a script.
 
 ## Run it
 
 The adapter needs [uv](https://docs.astral.sh/uv/). Its script declares one
 dependency inline,
-`metasalmonpy @ git+https://github.com/salmon-data-mobilization/metasalmonpy@v0.6.1`,
+`metasalmonpy @ git+https://github.com/salmon-data-mobilization/metasalmonpy@v0.6.3`,
 and uv installs it into a cached, isolated environment on first use. No R
 installation is needed. uv keeps that environment in its user cache. Where
 the cache directory isn't writable, as in some sandboxed runs, set
@@ -71,9 +71,14 @@ strings, so one URL string is never treated as individual characters.
 
 ## Operating rules
 
-The pinned `v0.6.1` pair accepts `semapv:AgentBasedMatching` as an SSSOM
+The pinned `v0.6.3` pair accepts `semapv:AgentBasedMatching` as an SSSOM
 mapping justification. That validates the justification, not the mapping.
 Keep the original justification, evidence and review status.
+
+The pair requires an SSSOM `predicate_modifier` to be empty or exactly `Not`,
+and refuses any other value, such as `not` or `Yes`. A `Not` row records a
+reviewed non-match. Never read, count or report it as a positive mapping, and
+never drop the `Not`.
 
 For a complete local authoring exercise, follow the
 [fictional CSV-to-reviewed-SDP recipe](references/local-csv-recipe.md). It uses
@@ -104,10 +109,10 @@ map, what is not bridged, and why this skill runs Python first.
 
 ## R alternative
 
-The same calls in metasalmon v0.6.1:
+The same calls in metasalmon v0.6.3:
 
 ```bash
-Rscript -e 'install.packages("remotes"); remotes::install_github("salmon-data-mobilization/metasalmon@v0.6.1")'
+Rscript -e 'install.packages("remotes"); remotes::install_github("salmon-data-mobilization/metasalmon@v0.6.3")'
 Rscript -e 'metasalmon::validate_salmon_datapackage("path/to/sdp", require_iris = TRUE)'
 Rscript -e 'metasalmon::fetch_salmon_ontology(url = "https://w3id.org/smn/", fallback_urls = character(0))'
 ```

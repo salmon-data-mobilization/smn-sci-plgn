@@ -9,7 +9,7 @@ it, so they need uv and network access. They include the review round trip
 (a packet the package builds offline, answered and ingested through the
 adapter) and the sdp-semantic-review skill's Theme A replay: its controls, and
 the recorded cohort, which must still pass its oracles under the pinned
-release. They run only when
+release, on the packets it judged. They run only when
 ``SMN_PLUGIN_LIVE_ADAPTERS=1``, which the CI workflow sets in its
 package-adapters job, and the default offline suite skips them. That skip
 retires if the adapters stop needing the network, for example if the package
