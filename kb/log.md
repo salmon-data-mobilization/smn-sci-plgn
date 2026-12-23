@@ -1,5 +1,11 @@
 # Knowledge Base Log
 
+## [2026-12-22] compatibility | package pins
+
+- Moved the metasalmon and metasalmonpy pins to v0.6.3. The pair accepts an SSSOM `predicate_modifier` that is empty or exactly `Not`; a `Not` row is never a positive mapping, and any other value is refused.
+- Recopied the Theme A conformance fixtures from v0.6.3, whose packets record `sdp-0.3.3`, and re-recorded the hand-authored role-boundary packet ids. Every `packet_id` changed; no replayed outcome did.
+- Kept the three recorded cohort runs unchanged, with the `sdp-0.3.2` packets they judged in `cohort/packets/`. `replay_theme_a.py cohort` scores them on those packets and reports that the packets have changed since. No run has judged the `sdp-0.3.3` packets.
+
 ## [2026-12-02] compatibility | package pins
 
 - Moved the metasalmon and metasalmonpy skill pins to v0.6.1. The package pair now accepts the SSSOM `semapv:AgentBasedMatching` justification without changing a mapping's review status.
